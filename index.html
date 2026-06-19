@@ -119,6 +119,8 @@
   .thanks{text-align:center;color:var(--good);font-size:1.2rem;
      min-height:30px;margin-top:10px;}
   .center{text-align:center;}
+  .card-img{width:90px;height:90px;object-fit:contain;border-radius:12px;}
+  .result-card .card-img{width:150px;height:150px;}
 </style>
 </head>
 <body>
@@ -196,29 +198,29 @@
 <script>
 /* ---------- DATA ---------- */
 const archetypes = {
-  Innocent:{emoji:"🌼",short:"Seeks happiness, safety and to do things right.",
+  Innocent:{emoji:"🌼",img:"images/innocent.png",short:"Seeks happiness, safety and to do things right.",
     long:"The Innocent craves simplicity, optimism and a return to paradise. Driven by faith and a wish to be free, you find joy in honesty and goodness. Your gift is a pure, hopeful outlook that reminds others that the world can still be wonderful."},
-  Sage:{emoji:"📚",short:"Seeks truth and understanding through knowledge.",
+  Sage:{emoji:"📚",img:"images/sage.png",short:"Seeks truth and understanding through knowledge.",
     long:"The Sage is the seeker of wisdom. You value truth above comfort and use analysis and reflection to understand the world. Your greatest strength is clarity of thought; your challenge is to act, not just to know."},
-  Explorer:{emoji:"🧭",short:"Seeks freedom and discovery of new experiences.",
+  Explorer:{emoji:"🧭",img:"images/exlorer.png",short:"Seeks freedom and discovery of new experiences.",
     long:"The Explorer longs for freedom and authentic experience. Restless with routine, you find yourself through the journey itself. You inspire others to break boundaries and discover who they truly are."},
-  Hero:{emoji:"⚔️",short:"Seeks to prove worth through courage and mastery.",
+  Hero:{emoji:"⚔️",img:"images/hero.png",short:"Seeks to prove worth through courage and mastery.",
     long:"The Hero rises to meet challenges with courage and discipline. You thrive under pressure and are driven to make a difference. Your power lies in determination; your lesson is humility and knowing which battles matter."},
-  Outlaw:{emoji:"🔥",short:"Seeks revolution and to break what doesn't work.",
+  Outlaw:{emoji:"🔥",img:"images/outlaw.png",short:"Seeks revolution and to break what doesn't work.",
     long:"The Outlaw questions every rule and tears down what is broken to make room for the new. Bold and disruptive, you value freedom and authenticity. Your strength is fearless change; your shadow is destruction for its own sake."},
-  Magician:{emoji:"✨",short:"Seeks to transform reality and make dreams real.",
+  Magician:{emoji:"✨",img:"images/magician.png",short:"Seeks to transform reality and make dreams real.",
     long:"The Magician understands the deeper laws of how things work and uses that knowledge to create transformation. Visionary and catalytic, you turn ideas into reality and help others grow beyond their limits."},
-  Everyman:{emoji:"🤝",short:"Seeks belonging and connection with others.",
+  Everyman:{emoji:"🤝",img:"images/everyman.png",short:"Seeks belonging and connection with others.",
     long:"The Everyman values fairness, realism and genuine human connection. Down-to-earth and relatable, you build community and belonging. Your gift is empathy; your growth comes from valuing your own uniqueness too."},
-  Lover:{emoji:"💖",short:"Seeks intimacy, beauty and deep connection.",
+  Lover:{emoji:"💖",img:"images/lover.png",short:"Seeks intimacy, beauty and deep connection.",
     long:"The Lover is devoted to passion, beauty and meaningful relationships. You feel deeply and create bonds that matter. Your strength is heartfelt commitment; your challenge is to love yourself as fully as you love others."},
-  Jester:{emoji:"🎭",short:"Seeks joy and living fully in the moment.",
+  Jester:{emoji:"🎭",img:"images/jester.png",short:"Seeks joy and living fully in the moment.",
     long:"The Jester lives to bring lightness, play and laughter. You find truth through humor and remind everyone not to take life too seriously. Your gift is presence and joy; your lesson is depth beneath the fun."},
-  Caregiver:{emoji:"🫶",short:"Seeks to protect and care for others.",
+  Caregiver:{emoji:"🫶",img:"images/caregiver.png",short:"Seeks to protect and care for others.",
     long:"The Caregiver is compassionate and generous, driven to nurture and protect. Selfless and warm, you create safety for those around you. Your strength is service; your growth comes from caring for yourself, too."},
-  Creator:{emoji:"🎨",short:"Seeks to create things of enduring value.",
+  Creator:{emoji:"🎨",img:"images/creator.png",short:"Seeks to create things of enduring value.",
     long:"The Creator is imaginative and expressive, driven to bring new things into the world. You value authenticity and artistry. Your gift is vision and originality; your challenge is finishing what you start."},
-  Ruler:{emoji:"👑",short:"Seeks control, order and lasting prosperity.",
+  Ruler:{emoji:"👑",img:"images/ruler.png",short:"Seeks control, order and lasting prosperity.",
     long:"The Ruler takes responsibility and creates structure, stability and prosperity. Confident and authoritative, you lead with vision. Your strength is leadership; your lesson is to empower others rather than control them."}
 };
 const names = Object.keys(archetypes);
@@ -230,7 +232,7 @@ names.forEach(n=>{
   grid.insertAdjacentHTML('beforeend',`
     <div class="flip">
       <div class="flip-inner">
-        <div class="face front"><div class="emoji">${a.emoji}</div>
+        <div class="face front"><img src="${a.img}" alt="${n}" class="card-img">
           <div class="name">${n}</div></div>
         <div class="face back"><p>${a.short}</p></div>
       </div>
