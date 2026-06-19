@@ -6,9 +6,24 @@
 <title>Compass — Discover Your Archetype</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 <style>
+  /* ===== DARK THEME (default) ===== */
   :root{
-    --bg:#0f1226; --bg2:#1a1f3c; --card:#232a52; --accent:#ffd166;
-    --accent2:#ef476f; --text:#f4f6ff; --muted:#a9b0d6; --good:#06d6a0;
+    --bg:#0f1226; --bg2:#1a1f3c; --card:#232a52; --card2:#2e3669;
+    --accent:#ffd166; --accent2:#ef476f; --text:#f4f6ff;
+    --muted:#a9b0d6; --good:#06d6a0;
+    --body-grad:radial-gradient(1200px 600px at 50% -10%,#2a2f5e,#0f1226);
+    --glass-bg:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.15);
+    --opt-hover-text:var(--text);
+  }
+  /* ===== LIGHT THEME ===== */
+  [data-theme="light"]{
+    --bg:#f4f6ff; --bg2:#e6ebff; --card:#ffffff; --card2:#eef1ff;
+    --accent:#e8a200; --accent2:#ef476f; --text:#1a1f3c;
+    --muted:#5a618a; --good:#06997a;
+    --body-grad:radial-gradient(1200px 600px at 50% -10%,#dfe6ff,#f4f6ff);
+    --glass-bg:rgba(255,255,255,0.55);
+    --glass-border:rgba(0,0,0,0.08);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{
