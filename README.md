@@ -18,6 +18,7 @@ your personality.
 - **Deep dive** — click your result card to read the full archetype description.
 - **Star rating** — rate your journey (1–5 ⭐) and get a thank-you message.
 - **Replay** — start a fresh journey anytime.
+- **Dark / Light theme toggle** — switch themes from the navbar; your preference is remembered between visits.
 
 ## 🧠 The 12 Archetypes
 
