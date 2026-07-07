@@ -106,6 +106,24 @@
         font-size: 1.6rem;
         -webkit-text-fill-color: initial;
       }
+      .nav-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: none;
+        border-radius: 14px;
+        background: var(--glass-bg);
+        color: var(--text);
+        font-size: 1.3rem;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
       .nav-links {
         display: flex;
         gap: 8px;
@@ -128,13 +146,48 @@
         color: #1a1233;
         font-weight: 700;
       }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
       @media (max-width: 640px) {
         .navbar {
           padding: 12px 18px;
         }
-        .nav-links a {
-          padding: 6px 10px;
-          font-size: 0.85rem;
+        .nav-toggle {
+          display: inline-flex;
+        }
+        .nav-menu {
+          position: absolute;
+          top: 72px;
+          right: 18px;
+          left: 18px;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
+          padding: 14px;
+          background: var(--glass-bg);
+          border-radius: 18px;
+          border: 1px solid var(--glass-border);
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+          display: none;
+        }
+        .nav-menu.open {
+          display: flex;
+        }
+        .nav-links {
+          flex-direction: column;
+          gap: 10px;
+        }
+        .nav-links a,
+        .nav-actions button {
+          width: 100%;
+          padding: 10px 14px;
+        }
+        .nav-actions {
+          flex-direction: column;
+          gap: 10px;
         }
         .nav-brand {
           font-size: 1.1rem;
@@ -421,33 +474,44 @@
       <div class="nav-brand" onclick="restart()">
         <span class="logo">🧭</span> Compass
       </div>
-      <div class="nav-links">
-        <a onclick="restart()">Home</a>
-        <a
-          onclick="
-            document
-              .getElementById('archetypeGrid')
-              .scrollIntoView({ behavior: 'smooth' })
-          "
-          >Archetypes</a
-        >
-        <a class="cta" onclick="startSurvey()">Start Journey</a>
-        <button
-          class="theme-toggle"
-          id="langToggle"
-          onclick="toggleLang()"
-          title="Toggle language"
-        >
-          NL
-        </button>
-        <button
-          class="theme-toggle"
-          id="themeToggle"
-          onclick="toggleTheme()"
-          title="Toggle theme"
-        >
-          🌙
-        </button>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleNav()">
+        ☰
+      </button>
+      <div class="nav-menu" id="navMenu">
+        <div class="nav-links">
+          <a
+            class="cta"
+            onclick="
+              startSurvey();
+              closeNav();
+            "
+            >Start Journey</a
+          >
+        </div>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            id="langToggle"
+            onclick="
+              toggleLang();
+              closeNav();
+            "
+            title="Toggle language"
+          >
+            NL
+          </button>
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            onclick="
+              toggleTheme();
+              closeNav();
+            "
+            title="Toggle theme"
+          >
+            🌙
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -516,6 +580,18 @@
     </div>
 
     <script>
+      let mobileNavOpen = false;
+      function toggleNav() {
+        mobileNavOpen = !mobileNavOpen;
+        document
+          .getElementById("navMenu")
+          ?.classList.toggle("open", mobileNavOpen);
+      }
+      function closeNav() {
+        mobileNavOpen = false;
+        document.getElementById("navMenu")?.classList.remove("open");
+      }
+
       /* ---------- DATA ---------- */
       const archetypes = {
         Innocent: {
